@@ -30,7 +30,8 @@ input:focus,select:focus,textarea:focus{outline:3px solid #f4c6ca;border-color:v
 .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
 button{border:0;border-radius:9px;padding:12px 17px;font-weight:700;font-size:15px;cursor:pointer;min-height:46px}
 .primary{background:var(--red);color:#fff}.primary:hover{background:var(--red-dark)}
-.whatsapp-button{display:inline-flex;align-items:center;text-decoration:none}
+.whatsapp-button{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;background:#25d366;color:#fff;padding:16px 22px;min-height:54px;font-size:16px;min-width:250px;box-shadow:0 5px 14px rgba(37,211,102,.28)}
+.whatsapp-button:hover{background:#1da851;color:#fff}
 .secondary{background:#f1e9e9;color:#3b3030}
 .summary{display:none}
 .summary h2{margin:0 0 12px;color:var(--red-dark)}
@@ -255,7 +256,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:6px}
     `Alergias/restrições: ${val('allergies')||'Não informado'}`,
     `Observações: ${val('notes')||'Nenhuma'}`,
     '',
-    'Atenção: encomenda sujeita à confirmação de disponibilidade, detalhes e valor precisam ser confirmados.'
+    'Atenção: encomenda sujeita à confirmação de disponibilidade. detalhes e valor precisam ser confirmados.'
    ];
    output.textContent=lines.join('\n');
    whatsappBtn.href='https://wa.me/5591999999808?text='+encodeURIComponent(output.textContent);
