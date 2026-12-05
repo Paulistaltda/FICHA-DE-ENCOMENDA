@@ -30,8 +30,7 @@ input:focus,select:focus,textarea:focus{outline:3px solid #f4c6ca;border-color:v
 .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
 button{border:0;border-radius:9px;padding:12px 17px;font-weight:700;font-size:15px;cursor:pointer;min-height:46px}
 .primary{background:var(--red);color:#fff}.primary:hover{background:var(--red-dark)}
-.whatsapp-button{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;background:#25d366;color:#fff;padding:16px 22px;min-height:54px;font-size:16px;min-width:250px;box-shadow:0 5px 14px rgba(37,211,102,.28)}
-.whatsapp-button:hover{background:#1da851;color:#fff}
+.whatsapp-button{display:inline-flex;align-items:center;text-decoration:none}
 .secondary{background:#f1e9e9;color:#3b3030}
 .summary{display:none}
 .summary h2{margin:0 0 12px;color:var(--red-dark)}
@@ -45,12 +44,12 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:6px}
 <body>
 <div class="page">
 <header>
-  <div class="tag">Atendimento Automatico</div>
+  <div class="tag">• Atendimento •</div>
   <h1>Encomenda de Torta</h1>
   <p>Preencha os detalhes para que possamos preparar sua encomenda do jeitinho que você deseja.</p>
 </header>
 
-<div class="notice"><strong>Importante:</strong> o preenchimento desta ficha é uma solicitação de encomenda. A data, os detalhes, a disponibilidade e o valor precisam ser confirmados pela equipe no whatsapp.</div>
+<div class="notice"><strong>Importante:</strong> o preenchimento desta ficha é uma solicitação de encomenda. A data, os detalhes, a disponibilidade e o valor precisam ser confirmados pelo atendimento.</div>
 
 <form id="orderForm">
   <h2 class="section-title">1. Dados do cliente e da encomenda</h2>
@@ -58,7 +57,18 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:6px}
     <div class="field"><label for="customer">Nome do cliente *</label><input id="customer" required placeholder="Ex.: Maria Oliveira"></div>
     <div class="field"><label for="phone">Telefone / WhatsApp *</label><input id="phone" required type="tel" placeholder="Ex.: (91) 99999-0000"></div>
     <div class="field"><label for="orderDate">Data de retirada *</label><input id="orderDate" required type="date"></div>
-    <div class="field"><label for="orderTime">Horário desejado *</label><input id="orderTime" required type="time"></div>
+    <div class="field"><label for="orderTime">Horário desejado *</label><select id="orderTime" required>
+      <option value="">Selecione</option>
+      <option>11:00</option>
+      <option>12:00</option>
+      <option>13:00</option>
+      <option>14:00</option>
+      <option>15:00</option>
+      <option>16:00</option>
+      <option>17:00</option>
+      <option>18:00</option>
+      <option>19:00</option>
+    </select></div>
     <div class="field"><label for="occasion">Ocasião</label><select id="occasion"><option value="">Selecione</option><option>Aniversário</option><option>Casamento</option><option>Chá / confraternização</option><option>Comemoração em família</option><option>Evento da empresa</option><option>Outra ocasião</option></select></div>
     <div class="field"><label for="servings">Peso da torta</label><select id="servings">
       <option value="">Selecione</option>
@@ -86,8 +96,8 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:6px}
       <option>Torta doce</option>
     </select></div>
     <div class="field"><label for="flavor">Sabor da massa / base</label><select id="flavor"><option value="">Selecione</option>
-      <option>Pao ló (Baunilha)</option>
-      <option>Pao ló (Chocolate)</option>
+      <option>Pao ló Baunilha</option>
+      <option>Pao ló Chocolate</option>
     </select></div>
     <div class="field"><label for="filling">Recheio 1ªOpção *</label><select id="filling" required><option value="">Selecione</option>
       <option>Abacaxi</option>
@@ -135,9 +145,9 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:6px}
   <div class="grid">
     <div class="field"><label for="cover">Tipo de cobertura</label><select id="cover"><option value="">Selecione</option>
       <option>Somente Chantilly</option>
-      <option>Chantilly c/ ganache chocolate meio amargo</option>
-      <option>Chantilly c/ ganache chocolate ao leite</option>
-      <option>Chantilly c/ ganache chocolate branco</option>
+      <option>Chantilly C/ Ganache Preto Meio Amargo</option>
+      <option>Chantilly C/ Ganache Preto ao Leite</option>
+      <option>Chantilly C/ Ganache Branco</option>
     </select></div>
     <div class="field"><label for="mainColor">Cor principal</label><input id="mainColor" placeholder="Ex.: branco, azul-claro e dourado"></div>
     <div class="field"><label for="piping">Trabalho de bico / acabamento</label><select id="piping"><option value="">Selecione</option>
@@ -159,11 +169,11 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:6px}
       <option>Minimalista</option>
       <option>Surpresa / a combinar</option>
     </select></div>
-    <div class="field full"><span class="label"> adicionais</span><div class="options">
+    <div class="field full"><span class="label">Itens adicionais</span><div class="options">
       <label class="check"><input type="checkbox" name="extras" value="Frutas"> Frutas</label>
       <label class="check"><input type="checkbox" name="extras" value="Chocolate / raspas"> Chocolate / raspas</label>
       <label class="check"><input type="checkbox" name="extras" value="Confeitos"> Confeitos</label>
-      <label class="check"><input type="checkbox" name="extras" value="Gliter"> Gliter</label>
+      <label class="check"><input type="checkbox" name="extras" value="Velas"> Gliter</label>
     </div></div>
     <div class="field full"><label for="message">Frase ou nome que deverá aparecer na torta</label><input id="message" placeholder="Ex.: Feliz aniversário, Ana!"></div>
     <div class="field full"><label for="reference">Descreva uma inspiração ou referência da decoração</label><textarea id="reference" placeholder="Ex.: torta branca com detalhes em azul, flores no topo e acabamento de bico nas bordas."></textarea></div>
@@ -174,12 +184,13 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:6px}
     <div class="field"><label for="delivery">Como receberá a encomenda?</label><select id="delivery"><option value="">Selecione</option>
       <option>Retirada na loja</option>
     </select></div>
-    <div class="field"><label for="payment">Forma de pagamento (50%) entrada (finalização do pagamento):</label><select id="payment">
+    <div class="field"><label for="payment">Forma de pagamento. (50%) entrada finalização do pagamento:</label><select id="payment">
       <option value="">A combinar</option>
       <option>Pix</option>
       <option>Cartão</option>
       <option>Dinheiro</option>
     </select></div>
+    <div class="field"><label for="deposit">Valor da entrada (R$)</label><input id="deposit" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Ex.: 50,00"></div>
     <div class="field full"><label for="allergies">Alergias ou restrições alimentares</label><input id="allergies" placeholder="Ex.: alergia a amendoim, intolerância à lactose. Informe mesmo se não houver."></div>
     <div class="field full"><label for="notes">Outras observações</label><textarea id="notes" placeholder="Inclua detalhes importantes para a equipe."></textarea></div>
   </div>
@@ -221,6 +232,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:6px}
    if(!form.reportValidity())return;
    if(val('orderDate')<localToday){$('orderDate').setCustomValidity('Escolha uma data igual ou posterior a hoje.');$('orderDate').reportValidity();$('orderDate').setCustomValidity('');return;}
    const extras=[...document.querySelectorAll('input[name="extras"]:checked')].map(x=>x.value);
+   const deposit=val('deposit');
    const lines=[
     'SOLICITAÇÃO DE ENCOMENDA – TORTA',
     '--------------------------------',
@@ -253,10 +265,11 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:6px}
     '',
     'PAGAMENTO E OBSERVAÇÕES',
     `Pagamento pretendido: ${val('payment')||'A combinar'}`,
+    `Valor da entrada: ${deposit?new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(Number(deposit)):'Não informado'}`,
     `Alergias/restrições: ${val('allergies')||'Não informado'}`,
     `Observações: ${val('notes')||'Nenhuma'}`,
     '',
-    'Atenção: encomenda sujeita à confirmação de disponibilidade. detalhes e valor precisam ser confirmados.'
+    'Atenção: encomenda sujeita à confirmação de disponibilidade, detalhes e valor precisam ser confirmados.'
    ];
    output.textContent=lines.join('\n');
    whatsappBtn.href='https://wa.me/5591999999808?text='+encodeURIComponent(output.textContent);
